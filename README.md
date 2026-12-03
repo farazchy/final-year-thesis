@@ -172,7 +172,26 @@ A CUDA-capable GPU is recommended for training; inference and the demo also run 
 
 ### 2. Get the data and weights
 
-Datasets and checkpoints are excluded from Git (they exceed GitHub's file limits). Either regenerate them:
+Datasets and checkpoints are excluded from Git (they exceed GitHub's file limits). The trained checkpoints are published in the [**v1.0 weights release**](https://github.com/farazchy/final-year-thesis/releases/tag/v1.0-weights):
+
+| Release asset | Put it at |
+|---|---|
+| `forgerynet_simclr_best_model.pt` | `outputs/comparison/forgerynet_simclr/best_model.pt` |
+| `forgerynet_nossl_best_model.pt` | `outputs/comparison/forgerynet_no_ssl/best_model.pt` |
+| `simplecnn_best_model.pt` | `outputs/comparison/simple_cnn/best_model.pt` |
+| `simclr_encoder.pt` | `outputs/pretrained_encoder.pt` |
+| `simclr_encoder_final.pt` | `outputs/pretrained_encoder_final.pt` |
+| `dcgan_patch_generator.pt` | `dataset/gan_outputs/patch_generator.pt` |
+
+For example:
+
+```bash
+mkdir -p outputs/comparison/forgerynet_simclr
+curl -L -o outputs/comparison/forgerynet_simclr/best_model.pt \
+  https://github.com/farazchy/final-year-thesis/releases/download/v1.0-weights/forgerynet_simclr_best_model.pt
+```
+
+Otherwise, regenerate the dataset from raw X-rays:
 
 ```bash
 python preprocess_and_generate.py --input_dir raw_dataset --output_dir dataset --num_images 5000
@@ -181,12 +200,6 @@ python dataset_analysis.py --data_dir dataset
 ```
 
 or place your own files in `dataset/real`, `dataset/fake`, `dataset/masks`, `dataset/fake_ai`, `dataset/masks_ai`.
-
-For inference, put the trained checkpoint at:
-
-```
-outputs/comparison/forgerynet_simclr/best_model.pt
-```
 
 ### 3. Train from scratch
 
