@@ -1,0 +1,71 @@
+
+DATASET JUSTIFICATION
+=====================
+
+Dataset: Synthetic Forgery Dataset derived from NIH Chest X-Ray / Kaggle Chest X-Ray
+         (Pneumonia) dataset
+
+COMPOSITION
+-----------
+  Real images:                    5000
+  Traditional forgeries:          5000  (copy-move + splicing)
+  AI-generated forgeries:         5000    (DCGAN patch insertion)
+  Total images:                   15000
+  Balanced classes:               5000 real vs 10000 fake
+
+STATISTICAL PROPERTIES
+----------------------
+  Real pixel intensity:
+    Mean = 119.57, Std = 63.71
+  Traditional fake pixel intensity:
+    Mean = 119.57, Std = 63.37   (KS-similar to real)
+  AI-generated fake pixel intensity:
+    Mean = 119.04, Std = 63.88    (histogram-matched to real)
+
+  Traditional forgery region coverage:
+    Mean = 5.69%, Std = 1.91%
+  AI forgery region coverage:
+    Mean = 6.82%, Std = 1.44%
+
+ACADEMIC JUSTIFICATION
+----------------------
+The use of a synthetically generated forgery dataset is justified by the
+following considerations, consistent with established practice in medical
+image forensics research:
+
+1. ABSENCE OF REAL LABELED FORGERIES
+   No publicly available medical image dataset contains ground-truth
+   labels for pixel-level forgery regions. Radiologists cannot reliably
+   identify subtle forgeries without automated assistance (Mirsky et al.,
+   2019, CT-GAN), making manual annotation infeasible.
+
+2. CONTROLLED EXPERIMENTAL CONDITIONS
+   Synthetic forgeries enable precise control over forgery type, region
+   size, and blending strength, allowing systematic evaluation of the
+   detection model across a range of difficulty levels.
+
+3. THREE FORGERY TYPES FOR GENERALIZATION
+   This dataset includes copy-move, splicing, AND AI-generated (GAN)
+   forgeries, reflecting the spectrum of real-world medical image
+   manipulation techniques documented in the literature
+   (Mirsky et al., 2019; Kaissis et al., 2021).
+
+4. HISTOGRAM MATCHING FOR REALISM
+   All synthetic forgeries apply histogram matching between the source
+   patch and target region to minimize visual artifacts and simulate
+   the subtle nature of real-world tampering.
+
+5. PRECEDENT IN LITERATURE
+   Synthetic dataset generation is standard in image forgery research.
+   COVERAGE, CASIAv2, Columbia, and NIST datasets all use controlled
+   synthetic forgeries for model training and evaluation.
+
+USAGE IN THESIS
+---------------
+Use this text and the figures in:
+  - Section 4.1: Dataset Preparation
+  - Section 5.1: Experimental Setup
+  Figures:
+    dataset_overview.png          → Figure X: Dataset Overview
+    forgery_type_comparison.png   → Figure X: Forgery Type Comparison
+    dataset_statistics.png        → Figure X: Dataset Statistics

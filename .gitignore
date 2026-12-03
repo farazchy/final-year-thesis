@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# Data and generated artifacts (far too large for GitHub)
+# ---------------------------------------------------------------------------
+/raw_dataset/
+/dataset/
+
+# Keep only the lightweight reports/figures produced by the pipeline
+/outputs/*
+!/outputs/comparison/
+!/outputs/evaluation/
+!/outputs/dataset_analysis/
+/outputs/comparison/*
+!/outputs/comparison/*.txt
+!/outputs/comparison/*.png
+!/outputs/comparison/forgerynet_no_ssl/
+!/outputs/comparison/forgerynet_simclr/
+!/outputs/comparison/simple_cnn/
+/outputs/evaluation/*
+!/outputs/evaluation/*.txt
+!/outputs/evaluation/*.png
+/outputs/dataset_analysis/*
+!/outputs/dataset_analysis/*.txt
+!/outputs/dataset_analysis/*.png
+
+# Duplicate working copy and submission bundle
+/thesis_project/
+/* - A M Azizul Hassan Chy/
+/*.zip
+
+# Unrelated stray file
+/figures/Untitled document (25).pdf
+
+# ---------------------------------------------------------------------------
+# Model weights
+# ---------------------------------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# IDE / OS
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
